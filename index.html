@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雀巢绝对深黑 · 普洱黑茶黑咖啡 · 新中式茶咖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f7f3ee;
+            --bg-card: #ffffff;
+            --text-dark: #2c241e;
+            --text-muted: #7a6b5f;
+            --text-light: #b3a499;
+            --gold: #b88a4b;
+            --gold-light: #dcc29c;
+            --tea-brown: #7d5d4a;
+            --tea-light: #b5987e;
+            --cream: #f0ebe4;
+            --border-light: rgba(44, 36, 30, 0.06);
+            --shadow-soft: 0 12px 40px rgba(44, 36, 30, 0.06);
+            --shadow-hover: 0 20px 60px rgba(44, 36, 30, 0.10);
+            --font-sans: 'Inter', sans-serif;
+            --font-sc: 'Noto Serif SC', serif;
+            --radius: 20px;
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            font-weight: 400;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 12px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(247, 243, 238, 0.92);
+            backdrop-filter: blur(16px) saturate(1.2);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            padding: 10px 0;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: var(--font-sc);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-brand .dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .nav-brand .sub {
+            font-size: 0.5rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            margin-left: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-family: var(--font-sans);
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+            padding-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            right: -10%;
+            top: -20%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(ellipse at 70% 50%, rgba(184, 138, 75, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 40px 0 60px;
+        }
+
+        .hero-text .chinese-tag {
+            font-family: var(--font-sc);
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-sc);
+            font-size: clamp(2.8rem, 7vw, 4.6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: 0.03em;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .hero-text h1 .gold {
+            color: var(--gold);
+        }
+
+        .hero-text h1 .tea {
+            color: var(--tea-brown);
+        }
+
+        .hero-text .slogan {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin: 10px 0 6px;
+            max-width: 460px;
+            line-height: 1.6;
+            font-family: var(--font-sc);
+            letter-spacing: 1px;
+        }
+
+        .hero-text .slogan strong {
+            color: var(--tea-brown);
+            font-weight: 600;
+        }
+
+        .hero-text .tagline {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-top: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+            max-width: 420px;
+            font-family: var(--font-sans);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--text-dark);
+            color: #fff;
+            padding: 14px 38px;
+            border: none;
+            border-radius: 60px;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(44, 36, 30, 0.10);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(44, 36, 30, 0.16);
+            background: #1a1410;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-dark);
+            padding: 14px 34px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 60px;
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+            background: rgba(44, 36, 30, 0.02);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-product {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-product .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(184, 138, 75, 0.08);
+            animation: ringPulse 7s ease-in-out infinite;
+        }
+        .hero-product .ring:nth-child(1) {
+            width: 120%;
+            height: 120%;
+            animation-delay: 0s;
+        }
+        .hero-product .ring:nth-child(2) {
+            width: 150%;
+            height: 150%;
+            animation-delay: 2.5s;
+            border-color: rgba(184, 138, 75, 0.05);
+        }
+        .hero-product .ring:nth-child(3) {
+            width: 180%;
+            height: 180%;
+            animation-delay: 5s;
+            border-color: rgba(184, 138, 75, 0.03);
+        }
+        @keyframes ringPulse {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05) rotate(3deg);
+                opacity: 0.4;
+            }
+        }
+
+        .hero-product .product-can {
+            width: 62%;
+            height: auto;
+            filter: drop-shadow(0 20px 60px rgba(44, 36, 30, 0.08));
+            animation: floatProduct 6s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes floatProduct {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-1deg);
+            }
+            50% {
+                transform: translateY(-14px) rotate(1deg);
+            }
+        }
+
+        .hero-product .glow {
+            position: absolute;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(ellipse at center, rgba(184, 138, 75, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 0;
+            animation: glowPulse 5s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.06);
+            }
+        }
+
+        .hero-product .flavor-badge {
+            position: absolute;
+            bottom: 4%;
+            right: -2%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            padding: 12px 20px;
+            z-index: 3;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            animation: fadeInUp 1s ease 0.5s both;
+            min-width: 110px;
+        }
+        .hero-product .flavor-badge .label {
+            font-size: 0.45rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-family: var(--font-sans);
+        }
+        .hero-product .flavor-badge .value {
+            font-family: var(--font-sc);
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 通用 section ===== */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label-chinese {
+            font-family: var(--font-sc);
+            font-size: 0.65rem;
+            color: var(--gold);
+            letter-spacing: 6px;
+            font-weight: 400;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .section-label {
+            font-size: 0.55rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+            font-family: var(--font-sans);
+        }
+
+        .section-title {
+            font-family: var(--font-sc);
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            color: var(--text-dark);
+        }
+
+        .section-title .gold {
+            color: var(--gold);
+        }
+
+        .section-title .tea {
+            color: var(--tea-brown);
+        }
+
+        .section-sub {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-top: 10px;
+            font-weight: 300;
+            line-height: 1.7;
+            font-family: var(--font-sans);
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            background: #ffffff;
+            border-radius: 40px 40px 0 0;
+            margin-top: -20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.02);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(184, 138, 75, 0.15);
+        }
+
+        .feature-card .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h4 {
+            font-family: var(--font-sc);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .feature-card .highlight {
+            color: var(--tea-brown);
+            font-weight: 500;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products {
+            background: var(--bg-primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(184, 138, 75, 0.10);
+        }
+
+        .product-card .img-wrap {
+            padding: 24px 16px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-primary);
+            min-height: 140px;
+            position: relative;
+        }
+
+        .product-card .img-wrap .can-icon {
+            width: 44%;
+            height: auto;
+            filter: drop-shadow(0 8px 24px rgba(44, 36, 30, 0.06));
+            transition: var(--transition);
+        }
+
+        .product-card:hover .img-wrap .can-icon {
+            transform: scale(1.04);
+        }
+
+        .product-card .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(184, 138, 75, 0.08);
+            border-radius: 60px;
+            padding: 2px 14px;
+            font-size: 0.45rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            font-family: var(--font-sans);
+        }
+
+        .product-card .info {
+            padding: 16px 24px 26px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .product-card .info h3 {
+            font-family: var(--font-sc);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .product-card .info .sub {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-family: var(--font-sans);
+        }
+
+        .product-card .info .desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-weight: 400;
+            margin: 6px 0 8px;
+        }
+
+        .product-card .info .spec {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .product-card .info .spec span {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            background: var(--bg-primary);
+            padding: 2px 12px;
+            border-radius: 60px;
+            font-weight: 400;
+        }
+
+        .product-card .info .foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .product-card .info .foot .price {
+            font-family: var(--font-sc);
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .product-card .info .foot .link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.55rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .product-card .info .foot .link:hover {
+            color: var(--text-dark);
+        }
+        .product-card .info .foot .link .arrow {
+            transition: var(--transition);
+            display: inline-block;
+        }
+        .product-card .info .foot .link:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ===== NUTRITION & FLAVOR ===== */
+        .nutrition {
+            background: #ffffff;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .nutrition-panel,
+        .flavor-panel {
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            padding: 32px 34px;
+            border: 1px solid var(--border-light);
+        }
+
+        .nutrition-panel h3,
+        .flavor-panel h3 {
+            font-family: var(--font-sc);
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .nutrition-panel .sub,
+        .flavor-panel .sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            font-family: var(--font-sans);
+        }
+
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .nutrition-table tr {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nutrition-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .nutrition-table td {
+            padding: 10px 0;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+        }
+
+        .nutrition-table td:last-child {
+            text-align: right;
+            font-weight: 500;
+            color: var(--tea-brown);
+        }
+
+        .nutrition-table .label {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .nutrition-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .nutrition-tags span {
+            background: rgba(184, 138, 75, 0.06);
+            border: 1px solid rgba(184, 138, 75, 0.06);
+            border-radius: 60px;
+            padding: 3px 14px;
+            font-size: 0.65rem;
+            color: var(--gold);
+            font-weight: 500;
+            font-family: var(--font-sans);
+        }
+
+        .flavor-profile {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .flavor-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .flavor-item .emoji {
+            font-size: 1.1rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        .flavor-item .name {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            min-width: 72px;
+            font-weight: 400;
+        }
+
+        .flavor-item .bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(44, 36, 30, 0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .flavor-item .bar .fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold));
+        }
+
+        .flavor-item .level {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .flavor-divider {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 14px 0;
+        }
+
+        .flavor-notes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .flavor-notes span {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            padding: 2px 14px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .flavor-notes span.highlight {
+            color: var(--tea-brown);
+            border-color: rgba(184, 138, 75, 0.10);
+            background: rgba(184, 138, 75, 0.04);
+        }
+
+        /* ===== BREW & SCENE ===== */
+        .brew-scene {
+            background: var(--bg-primary);
+        }
+
+        .brew-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .brew-methods {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 32px 34px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .brew-methods h3 {
+            font-family: var(--font-sc);
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .brew-methods .sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .brew-step {
+            display: flex;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .brew-step:last-child {
+            border-bottom: none;
+        }
+
+        .brew-step .num {
+            font-family: var(--font-sc);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            opacity: 0.5;
+            min-width: 24px;
+        }
+
+        .brew-step .content .title {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .brew-step .content .desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .brew-step .content .desc strong {
+            color: var(--tea-brown);
+            font-weight: 500;
+        }
+
+        .scene-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 20px 18px;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .scene-card .icon {
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .scene-card h4 {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-family: var(--font-sc);
+        }
+
+        .scene-card p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .scene-card p strong {
+            color: var(--tea-brown);
+            font-weight: 500;
+        }
+
+        .scene-card .tag {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.55rem;
+            color: var(--gold);
+            background: rgba(184, 138, 75, 0.06);
+            padding: 2px 10px;
+            border-radius: 60px;
+        }
+
+        /* ===== QUOTE ===== */
+        .quote-section {
+            background: #ffffff;
+            padding: 60px 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .quote-section blockquote {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-family: var(--font-sc);
+            font-size: clamp(1.4rem, 3vw, 2.4rem);
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.5;
+            letter-spacing: 3px;
+        }
+
+        .quote-section blockquote .gold {
+            color: var(--gold);
+        }
+
+        .quote-section blockquote .tea {
+            color: var(--tea-brown);
+        }
+
+        .quote-section .attribution {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-family: var(--font-sans);
+        }
+
+        /* ===== COMPLIANCE ===== */
+        .compliance {
+            background: var(--bg-primary);
+            padding: 40px 0 50px;
+        }
+
+        .compliance-box {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 28px 34px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .compliance-box p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 400;
+            font-family: var(--font-sans);
+        }
+
+        .compliance-box p strong {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .compliance-box .tag {
+            display: inline-block;
+            background: rgba(184, 138, 75, 0.04);
+            border: 1px solid rgba(184, 138, 75, 0.04);
+            border-radius: 4px;
+            padding: 0 8px;
+            font-size: 0.6rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #ffffff;
+            padding: 40px 0 30px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer .brand {
+            font-family: var(--font-sc);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+        }
+
+        footer .brand .dot {
+            color: var(--gold);
+        }
+
+        footer .brand .sub {
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: var(--font-sans);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        footer .copy {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-family: var(--font-sans);
+        }
+
+        footer .socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        footer .socials a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.6rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            font-weight: 400;
+            font-family: var(--font-sans);
+        }
+
+        footer .socials a:hover {
+            color: var(--text-dark);
+        }
+
+        /* ===== REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.08s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.16s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.24s;
+        }
+        .reveal-delay-4 {
+            transition-delay: 0.32s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nutrition-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .brew-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .scene-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 30px 0 40px;
+                gap: 30px;
+            }
+            .hero-text .slogan {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-text .tagline {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-product {
+                max-width: 260px;
+                margin: 0 auto;
+            }
+            .hero-product .flavor-badge {
+                bottom: 0%;
+                right: 0%;
+                padding: 8px 14px;
+                min-width: 90px;
+            }
+            .hero-product .flavor-badge .value {
+                font-size: 0.85rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+            .nav-hamburger {
+                display: flex;
+            }
+            .nav-links.open {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(247, 243, 238, 0.96);
+                backdrop-filter: blur(16px);
+                padding: 24px 30px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+                margin: 0 auto;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+                margin: 0 auto;
+            }
+            .section-header {
+                text-align: center;
+            }
+            .section-sub {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .nutrition-panel,
+            .flavor-panel,
+            .brew-methods {
+                padding: 24px 20px;
+            }
+            .scene-grid {
+                grid-template-columns: 1fr;
+            }
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .hero-product {
+                max-width: 200px;
+            }
+            .hero-product .flavor-badge {
+                padding: 6px 10px;
+                border-radius: 12px;
+                min-width: 70px;
+            }
+            .hero-product .flavor-badge .value {
+                font-size: 0.7rem;
+            }
+            .hero-product .flavor-badge .label {
+                font-size: 0.35rem;
+            }
+            .product-card .img-wrap .can-icon {
+                width: 40%;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .btn-primary {
+                padding: 12px 28px;
+                font-size: 0.6rem;
+            }
+            .btn-secondary {
+                padding: 12px 24px;
+                font-size: 0.6rem;
+            }
+            .nutrition-table td {
+                font-size: 0.7rem;
+                padding: 8px 0;
+            }
+            .flavor-item .name {
+                min-width: 56px;
+                font-size: 0.7rem;
+            }
+            .flavor-item .emoji {
+                font-size: 0.9rem;
+                width: 22px;
+            }
+            .brew-step {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .brew-step .num {
+                min-width: auto;
+            }
+            .compliance-box {
+                padding: 18px 16px;
+            }
+            .compliance-box p {
+                font-size: 0.55rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        /* ===== CAN SVG ===== */
+        .can-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">
+                <span class="dot"></span> 雀巢
+                <span class="sub">绝对深黑 · 普洱黑茶</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features">核心卖点</a></li>
+                <li><a href="#products">产品系列</a></li>
+                <li><a href="#nutrition">营养·口感</a></li>
+                <li><a href="#brew">冲泡·场景</a></li>
+            </ul>
+            <div class="nav-hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="chinese-tag">— 茶咖双生 · 状态叠燃 —</div>
+                    <h1>
+                        普洱黑茶<br />
+                        <span class="gold">黑咖啡</span>
+                    </h1>
+                    <p class="slogan">
+                        深烘咖啡 × 云南普洱 · <strong>双重咖啡因 + 茶多酚</strong>
+                    </p>
+                    <p class="tagline">0糖 0脂 0卡 · 低苦回甘 · 冷热3秒速溶</p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn-primary">探索系列</a>
+                        <a href="#nutrition" class="btn-secondary">营养参数</a>
+                    </div>
+                    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                        <span style="font-size:0.55rem;color:var(--text-muted);letter-spacing:1px;background:rgba(184,138,75,0.04);padding:2px 14px;border-radius:60px;">🍃 丁禹兮 · 品牌代言人</span>
+                        <span style="font-size:0.55rem;color:var(--text-muted);letter-spacing:1px;background:rgba(184,138,75,0.04);padding:2px 14px;border-radius:60px;">新中式茶咖</span>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-product">
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="ring"></div>
+                        <div class="glow"></div>
+                        <!-- 罐装示意 — 新风格 -->
+                        <svg class="product-can" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="30" y="16" width="100" height="188" rx="14" fill="url(#canGradNew)" stroke="#b88a4b" stroke-width="0.6" stroke-opacity="0.1"/>
+                            <rect x="30" y="16" width="100" height="188" rx="14" fill="url(#canShineNew)" opacity="0.08"/>
+                            <rect x="42" y="28" width="76" height="20" rx="4" fill="rgba(184,138,75,0.04)"/>
+                            <text x="80" y="42" font-family="Noto Serif SC, serif" font-size="10" fill="#b88a4b" text-anchor="middle" font-weight="700">普洱黑茶</text>
+                            <text x="80" y="54" font-family="Noto Serif SC, serif" font-size="6" fill="#7d5d4a" text-anchor="middle" font-weight="400">黑咖啡</text>
+                            <rect x="42" y="68" width="76" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="42" y="78" width="48" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="42" y="88" width="60" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="42" y="98" width="34" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="42" y="108" width="52" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="42" y="118" width="26" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <ellipse cx="80" cy="172" rx="26" ry="3" fill="rgba(184,138,75,0.03)"/>
+                            <!-- 茶叶装饰 -->
+                            <path d="M52 180 Q58 172 64 180 Q70 188 76 180" stroke="#7d5d4a" stroke-width="0.6" stroke-opacity="0.08" fill="none"/>
+                            <path d="M84 182 Q90 174 96 182 Q102 190 108 182" stroke="#7d5d4a" stroke-width="0.6" stroke-opacity="0.06" fill="none"/>
+                            <defs>
+                                <linearGradient id="canGradNew" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#e8ddd2"/>
+                                    <stop offset="50%" stop-color="#d6c8b8"/>
+                                    <stop offset="100%" stop-color="#c4b4a2"/>
+                                </linearGradient>
+                                <linearGradient id="canShineNew" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                                    <stop offset="30%" stop-color="rgba(255,255,255,0.15)" />
+                                    <stop offset="60%" stop-color="rgba(255,255,255,0)" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <div class="flavor-badge">
+                            <div class="label">茶咖双生</div>
+                            <div class="value">普洱 × 深烘</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label-chinese">— 原研新中式 · 唤醒东方新活力 —</span>
+                <span class="section-label">核心卖点</span>
+                <h2 class="section-title">
+                    茶咖 <span class="gold">双生</span>，状态 <span class="tea">叠燃</span>
+                </h2>
+                <p class="section-sub">深烘黑咖啡 × 云南普洱黑茶，双重咖啡因 + 茶多酚协同起效</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal reveal-delay-1">
+                    <span class="icon">🍃</span>
+                    <h4>茶咖协同</h4>
+                    <p>配料 <span class="highlight">速溶咖啡≥69%</span> + <span class="highlight">普洱黑茶粉≥30%</span>，双源提神</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <span class="icon">🧾</span>
+                    <h4>0糖0脂0卡</h4>
+                    <p>按标准冲调后 <span class="highlight">0 能量、0 脂肪、0 糖</span>，控卡健身友好</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-3">
+                    <span class="icon">🌿</span>
+                    <h4>茶多酚 ≥11.9%</h4>
+                    <p>源自云南普洱黑茶，<span class="highlight">天然多酚物质</span>，中和咖啡苦感</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-4">
+                    <span class="icon">⚡</span>
+                    <h4>冷热3秒速溶</h4>
+                    <p>超微粉碎粉体，<span class="highlight">冷水热水均可</span> 快速化开，无结块</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label-chinese">— 独立条装 · 便携随行 —</span>
+                <span class="section-label">产品规格</span>
+                <h2 class="section-title">
+                    一罐 <span class="gold">20 条</span> · 普洱随行
+                </h2>
+                <p class="section-sub">2.2g × 20条 · 净含量44g · 保质期18个月</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- 单罐装 -->
+                <div class="product-card reveal reveal-delay-1">
+                    <div class="img-wrap">
+                        <span class="badge">新中式茶咖</span>
+                        <svg class="can-icon" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="16" y="10" width="88" height="140" rx="10" fill="url(#p1new)" stroke="#b88a4b" stroke-width="0.5" stroke-opacity="0.08"/>
+                            <rect x="26" y="20" width="68" height="14" rx="3" fill="rgba(184,138,75,0.04)"/>
+                            <text x="60" y="31" font-family="Noto Serif SC, serif" font-size="8" fill="#b88a4b" text-anchor="middle" font-weight="700">普洱黑茶</text>
+                            <text x="60" y="40" font-family="Noto Serif SC, serif" font-size="5" fill="#7d5d4a" text-anchor="middle">黑咖啡</text>
+                            <rect x="26" y="50" width="68" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="26" y="60" width="38" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="26" y="70" width="50" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="26" y="80" width="28" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <ellipse cx="60" cy="128" rx="24" ry="2" fill="rgba(184,138,75,0.03)"/>
+                            <defs><linearGradient id="p1new" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0e8e0"/><stop offset="100%" stop-color="#ddd2c8"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <div class="info">
+                        <h3>普洱黑茶 · 罐装</h3>
+                        <div class="sub">2.2g × 20条 · 净含量44g</div>
+                        <p class="desc">黑色圆筒密封罐，内置 <strong>独立长条便携分装</strong>，单条绿色普洱主题包装。</p>
+                        <div class="spec"><span>2.2g × 20条</span><span>约20杯</span><span>18个月</span></div>
+                        <div class="foot">
+                            <span class="price">¥ 官方价</span>
+                            <a href="#" class="link">了解详情 <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 独立条装 -->
+                <div class="product-card reveal reveal-delay-2">
+                    <div class="img-wrap">
+                        <span class="badge">便携随行</span>
+                        <svg class="can-icon" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="24" y="14" width="72" height="132" rx="8" fill="url(#p2new)" stroke="#b88a4b" stroke-width="0.5" stroke-opacity="0.06"/>
+                            <rect x="34" y="24" width="52" height="12" rx="3" fill="rgba(184,138,75,0.04)"/>
+                            <text x="60" y="33" font-family="Noto Serif SC, serif" font-size="7" fill="#b88a4b" text-anchor="middle" font-weight="600">普洱黑茶</text>
+                            <rect x="34" y="46" width="52" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="34" y="56" width="28" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="34" y="66" width="40" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <rect x="34" y="76" width="22" height="2" rx="1" fill="rgba(44,36,30,0.03)"/>
+                            <ellipse cx="60" cy="126" rx="20" ry="2" fill="rgba(184,138,75,0.03)"/>
+                            <defs><linearGradient id="p2new" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0e8e0"/><stop offset="100%" stop-color="#ddd2c8"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <div class="info">
+                        <h3>独立条装</h3>
+                        <div class="sub">2.2g / 条 · 绿色普洱主题包装</div>
+                        <p class="desc"><strong>单条便携分装</strong>，随身携带，办公室、健身房、差旅随时冲泡。</p>
+                        <div class="spec"><span>2.2g / 条</span><span>冷热速溶</span></div>
+                        <div class="foot">
+                            <span class="price">¥ 官方价</span>
+                            <a href="#" class="link">了解详情 <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主视觉图 -->
+                <div class="product-card reveal reveal-delay-3">
+                    <div class="img-wrap" style="background:linear-gradient(135deg, #f0e8e0 0%, #e8ddd2 100%);">
+                        <span class="badge">新中式</span>
+                        <div style="text-align:center;padding:10px 0;">
+                            <div style="font-size:3.2rem;opacity:0.6;display:block;margin-bottom:4px;">🍵</div>
+                            <div style="font-family:var(--font-sc);color:var(--tea-brown);font-size:0.7rem;letter-spacing:4px;font-weight:400;">普洱陈香 · 深烘焦韵</div>
+                            <div style="font-family:var(--font-sc);color:var(--gold);font-size:0.5rem;letter-spacing:2px;margin-top:2px;opacity:0.6;">茶咖双生 · 状态叠燃</div>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <h3>新中式茶咖</h3>
+                        <div class="sub">深烘咖啡 × 云南普洱</div>
+                        <p class="desc">融合 <strong>绝对深黑</strong> 高温深烘基底与 <strong>云南普洱</strong> 温润陈香，低苦回甘。</p>
+                        <div class="spec"><span>茶多酚≥11.9%</span><span>双重咖啡因</span></div>
+                        <div class="foot">
+                            <span class="price">¥ 官方价</span>
+                            <a href="#" class="link">了解详情 <span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUTRITION & FLAVOR ===== -->
+    <section class="nutrition" id="nutrition">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label-chinese">— 0糖0脂0卡 · 轻负担 —</span>
+                <span class="section-label">营养 · 口感</span>
+                <h2 class="section-title">
+                    普洱 <span class="tea">温润</span> · 深烘 <span class="gold">醇苦</span>
+                </h2>
+                <p class="section-sub">标准冲调后0糖0脂0卡，双重咖啡因+茶多酚，低苦回甘不酸涩</p>
+            </div>
+
+            <div class="nutrition-grid">
+                <!-- 营养面板 -->
+                <div class="nutrition-panel reveal reveal-delay-1">
+                    <h3>📊 营养成分</h3>
+                    <div class="sub">按 2.2g 本品 + 210ml 水冲调后 · 每100ml</div>
+                    <table class="nutrition-table">
+                        <tr><td class="label">能量</td><td>0 千焦</td></tr>
+                        <tr><td class="label">蛋白质</td><td>0 g</td></tr>
+                        <tr><td class="label">脂肪</td><td>0 g <span style="color:var(--text-muted);font-size:0.55rem;">(0脂)</span></td></tr>
+                        <tr><td class="label">碳水化合物</td><td>0.6 g <span style="color:var(--text-muted);font-size:0.55rem;">(原生碳水)</span></td></tr>
+                        <tr><td class="label">糖</td><td>0 g</td></tr>
+                        <tr><td class="label">钠</td><td>0 mg</td></tr>
+                    </table>
+                    <div class="nutrition-tags">
+                        <span>✅ 0蔗糖</span>
+                        <span>✅ 0脂肪</span>
+                        <span>✅ 0能量</span>
+                        <span>✅ 茶多酚≥11.9%</span>
+                    </div>
+                    <p style="font-size:0.6rem;color:var(--text-muted);margin-top:12px;line-height:1.7;font-family:var(--font-sans);">
+                        * 按标准冲调后检测数据，无添加蔗糖、脂肪。
+                    </p>
+                </div>
+
+                <!-- 口感面板 -->
+                <div class="flavor-panel reveal reveal-delay-2">
+                    <h3>👅 风味层次</h3>
+                    <div class="sub">深烘基底 · 普洱陈香 · 低苦回甘</div>
+                    <div class="flavor-profile">
+                        <div class="flavor-item">
+                            <span class="emoji">☕</span>
+                            <span class="name">咖啡焦香</span>
+                            <div class="bar"><div class="fill" style="width:88%;"></div></div>
+                            <span class="level">浓</span>
+                        </div>
+                        <div class="flavor-item">
+                            <span class="emoji">🍃</span>
+                            <span class="name">普洱陈香</span>
+                            <div class="bar"><div class="fill" style="width:82%;"></div></div>
+                            <span class="level">中高</span>
+                        </div>
+                        <div class="flavor-item">
+                            <span class="emoji">🍫</span>
+                            <span class="name">黑巧底蕴</span>
+                            <div class="bar"><div class="fill" style="width:75%;"></div></div>
+                            <span class="level">中高</span>
+                        </div>
+                        <div class="flavor-item">
+                            <span class="emoji">🍋</span>
+                            <span class="name">酸度</span>
+                            <div class="bar"><div class="fill" style="width:8%;background:linear-gradient(90deg,#d6c8b8,#d6c8b8);"></div></div>
+                            <span class="level">极低</span>
+                        </div>
+                        <div class="flavor-item">
+                            <span class="emoji">🌿</span>
+                            <span class="name">回甘</span>
+                            <div class="bar"><div class="fill" style="width:70%;background:linear-gradient(90deg,#b5987e,#b88a4b);"></div></div>
+                            <span class="level">中</span>
+                        </div>
+                    </div>
+                    <hr class="flavor-divider" />
+                    <div class="flavor-notes">
+                        <span class="highlight">先品咖啡焦香</span>
+                        <span class="highlight">后透普洱茶韵</span>
+                        <span>尾调甘甜</span>
+                        <span>不酸涩</span>
+                        <span>入口顺滑</span>
+                    </div>
+                    <p style="font-size:0.65rem;color:var(--text-muted);margin-top:12px;line-height:1.7;font-family:var(--font-sans);">
+                        <strong style="color:var(--tea-brown);">普洱美式</strong> 清爽顺滑，焦香茶韵平衡 &nbsp;|&nbsp;
+                        <strong style="color:var(--tea-brown);">普洱拿铁</strong> 陈香奶香融合，丝滑温润
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BREW & SCENE ===== -->
+    <section class="brew-scene" id="brew">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label-chinese">— 冷热速溶 · 3秒化开 —</span>
+                <span class="section-label">冲泡 · 场景</span>
+                <h2 class="section-title">
+                    普洱 <span class="tea">随心</span> · 茶咖 <span class="gold">百搭</span>
+                </h2>
+                <p class="section-sub">官方推荐冲泡方法，适配健身、办公、下午茶多场景</p>
+            </div>
+
+            <div class="brew-grid">
+                <!-- 冲泡方法 -->
+                <div class="brew-methods reveal reveal-delay-1">
+                    <h3>⚡ 标准冲泡</h3>
+                    <div class="sub">1条 (2.2g) + 210ml 水</div>
+
+                    <div class="brew-step">
+                        <span class="num">01</span>
+                        <div class="content">
+                            <div class="title">普洱美式</div>
+                            <div class="desc"><strong>1条 (2.2g)</strong> + 210ml <strong>温水 / 冰水</strong>，搅拌3秒完全溶解</div>
+                        </div>
+                    </div>
+                    <div class="brew-step">
+                        <span class="num">02</span>
+                        <div class="content">
+                            <div class="title">普洱拿铁</div>
+                            <div class="desc">少量温水化开咖啡粉，加入 <strong>200ml</strong> 冷热牛奶，可打奶泡</div>
+                        </div>
+                    </div>
+                    <div class="brew-step">
+                        <span class="num">03</span>
+                        <div class="content">
+                            <div class="title">普洱特调</div>
+                            <div class="desc">搭配 <strong>冰块、气泡水、椰乳</strong>，自制普洱气泡茶咖</div>
+                        </div>
+                    </div>
+                    <p style="font-size:0.6rem;color:var(--text-muted);margin-top:12px;letter-spacing:0.5px;font-family:var(--font-sans);">
+                        🧊 超微粉碎速溶粉体 · 冷热3秒化开无结块
+                    </p>
+                </div>
+
+                <!-- 适用场景 -->
+                <div class="reveal reveal-delay-2">
+                    <h3 style="font-family:var(--font-sc);font-size:1.3rem;color:var(--text-dark);margin-bottom:14px;letter-spacing:1px;">🎯 适用人群 & 场景</h3>
+                    <div class="scene-grid">
+                        <div class="scene-card">
+                            <span class="icon">🏋️</span>
+                            <h4>健身 · 身材管理</h4>
+                            <p><strong>0糖0脂0卡</strong> 低负担，双重咖啡因+茶多酚，运动前后、大餐后饮用</p>
+                            <span class="tag">控卡搭档</span>
+                        </div>
+                        <div class="scene-card">
+                            <span class="icon">💼</span>
+                            <h4>办公 · 学生党</h4>
+                            <p>熬夜刷题、午后犯困，<strong>双重提神</strong>，苦味比纯黑咖更柔和</p>
+                            <span class="tag">提神醒脑</span>
+                        </div>
+                        <div class="scene-card">
+                            <span class="icon">🍵</span>
+                            <h4>东方茶饮爱好者</h4>
+                            <p>不爱纯苦黑咖，喜欢 <strong>普洱、中式茶风味</strong>，追求茶咖融合口感</p>
+                            <span class="tag">茶香四溢</span>
+                        </div>
+                        <div class="scene-card">
+                            <span class="icon">☕</span>
+                            <h4>日常下午茶</h4>
+                            <p>替代高糖奶茶，<strong>低卡无负担</strong>，冷热随心冲泡</p>
+                            <span class="tag">轻享时光</span>
+                        </div>
+                    </div>
+                    <div style="margin-top:16px;padding:14px 18px;background:var(--bg-primary);border-radius:var(--radius);border:1px solid var(--border-light);">
+                        <p style="font-size:0.65rem;color:var(--text-muted);line-height:1.7;font-family:var(--font-sans);">
+                            <strong style="color:var(--tea-brown);">🍃 品牌代言人</strong> 丁禹兮 · 原研新中式，唤醒东方新活力
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUOTE ===== -->
+    <section class="quote-section" id="quote">
+        <div class="container">
+            <blockquote class="reveal">
+                “ 茶咖 <span class="gold">双生</span>，状态 <span class="tea">叠燃</span>。<br />
+                原研新中式，唤醒 <span class="gold">东方新活力</span>。”
+            </blockquote>
+            <div class="attribution reveal reveal-delay-1">— 雀巢 NESCAFÉ · 绝对深黑 普洱黑茶黑咖啡</div>
+        </div>
+    </section>
+
+    <!-- ===== COMPLIANCE ===== -->
+    <section class="compliance" id="compliance">
+        <div class="container">
+            <div class="compliance-box reveal">
+                <p>
+                    <strong>📌 合规备注</strong><br />
+                    * <span class="tag">0糖0脂0卡</span> 指按 2.2g 本品搭配 210ml 水冲调后；<br />
+                    * <span class="tag">双重咖啡因</span> 原料速溶咖啡、速溶普洱黑茶均天然含有咖啡因；<br />
+                    * 生产线可能交叉接触 <strong>谷物、坚果类</strong>，过敏人群谨慎饮用；<br />
+                    * 建议适量饮用，不建议空腹大量饮用。<br />
+                    <span style="display:inline-block;margin-top:6px;font-size:0.6rem;color:var(--text-muted);">
+                        生产厂家：东莞雀巢有限公司 · 生产许可证号：SC10644190004159 · 产地：广东东莞
+                    </span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="brand">
+                雀巢 <span class="dot">·</span> 绝对深黑
+                <span class="sub">普洱黑茶黑咖啡</span>
+            </div>
+            <div class="copy">
+                © 2026 雀巢 NESCAFÉ · 新中式茶咖
+            </div>
+            <div class="socials">
+                <a href="#">官方旗舰</a>
+                <a href="#">新中式</a>
+                <a href="#">茶咖</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ——— 导航滚动 ———
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ——— 汉堡菜单 ———
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ——— Scroll Reveal ———
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -20px 0px'
+        });
+        revealElements.forEach(el => observer.observe(el));
+
+        // ——— 平滑锚点 ———
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 70;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        console.log('🍵 雀巢绝对深黑 · 普洱黑茶黑咖啡 | 新中式茶咖 (轻盈风格)');
+        console.log('📌 基于淘宝官方详情页提炼，无虚构数据');
+    </script>
+
+</body>
+</html>
